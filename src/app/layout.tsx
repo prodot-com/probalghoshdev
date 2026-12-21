@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import { Fraunces, Instrument_Serif, Kablammo, Caveat } from "next/font/google";
 // @ts-ignore
 import "./globals.css";
+import Script from "next/script";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import { ThemeProvider } from "next-themes";
-import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { Toaster } from "sonner";
@@ -18,7 +18,10 @@ import LenisProvider from "@/components/LenisProvider";
 import Section from "@/components/Section";
 import { tanker, architect } from "./font";
 import { AudioProvider } from "@/components/AudioProvider";
-import {Cursor, CursorProvider } from "@/components/animate-ui/components/animate/cursor";
+import {
+  Cursor,
+  CursorProvider,
+} from "@/components/animate-ui/components/animate/cursor";
 import KeyboardShortcuts from "@/components/KeyboardShortcut";
 import { GithUbLink, LinkedInLink } from "@/lib/Links";
 import {
@@ -206,31 +209,30 @@ export default function RootLayout({
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <CursorProvider global>
-              <Cursor />
-              <LenisProvider>
-                <AudioProvider>
-                  <KeyboardShortcuts/>
-                  <ScrollToTopOnLoad />
-                  <Toaster />
-                  <Navbar />
-                  <ScrollProgress className="fixed left-0 w-full h-0.5 transition-all duration-300 z-100" />
-                  <div className="relative min-h-screen bg-zinc-100/40 dark:bg-[#1d1c1c] text-black dark:text-white">
-                    <div
-                      className="pointer-events-none absolute inset-y-0 left-1/2 hidden lg:block
+            <Cursor />
+            <LenisProvider>
+              <AudioProvider>
+                <KeyboardShortcuts />
+                <ScrollToTopOnLoad />
+                <Toaster />
+                <Navbar />
+                <ScrollProgress className="fixed left-0 w-full h-0.5 transition-all duration-300 z-100" />
+                <div className="relative min-h-screen bg-zinc-100/40 dark:bg-[#1d1c1c] text-black dark:text-white">
+                  <div
+                    className="pointer-events-none absolute inset-y-0 left-1/2 hidden lg:block
                             border-l border-dashed border-neutral-400 dark:border-neutral-800 z-50"
-                      style={{
-                        transform:
-                          "translateX(calc(var(--content-width) / -2))",
-                      }}
-                    />
+                    style={{
+                      transform: "translateX(calc(var(--content-width) / -2))",
+                    }}
+                  />
 
-                    <div
-                      className="pointer-events-none absolute inset-y-0 left-1/2 hidden lg:block
+                  <div
+                    className="pointer-events-none absolute inset-y-0 left-1/2 hidden lg:block
                             border-l border-dashed border-neutral-400 dark:border-neutral-800 z-50"
-                      style={{
-                        transform: "translateX(calc(var(--content-width) / 2))",
-                      }}
-                    />
+                    style={{
+                      transform: "translateX(calc(var(--content-width) / 2))",
+                    }}
+                  />
 
                     <div className="relative z-20">
                       <main>{children}</main>
@@ -238,12 +240,12 @@ export default function RootLayout({
                         <Footer />
                       </Section>
                     </div>
-                  </div>
-                  <OnekoCat />
-                  <Analytics />
-              <SpeedInsights />
-                </AudioProvider>
-              </LenisProvider>
+                </div>
+                <OnekoCat />
+                <Analytics />
+                <SpeedInsights />
+              </AudioProvider>
+            </LenisProvider>
           </CursorProvider>
         </ThemeProvider>
         <Script
@@ -255,6 +257,19 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-KFF26Y45GH"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFF26Y45GH');
+  `}
+        </Script>
       </body>
     </html>
   );

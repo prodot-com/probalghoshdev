@@ -15,6 +15,8 @@ import {
   Bot,
   BarChart3,
   ArrowUpRight,
+  Hammer,
+  MousePointerClick,
 } from "lucide-react";
 import Image from "next/image";
 import { projects } from "@/data/ProjectData";
@@ -29,7 +31,7 @@ const gradients = [
   ["from-white", "via-amber-300", "to-orange-500"],
   ["from-white", "via-pink-300", "to-purple-500"],
   ["from-white", "via-lime-300", "to-green-500"],
-  ["from-white", "via-sky-300", "to-indigo-500"],
+  ["from-white", "via-black/50", "to-black"],
   ["from-white", "via-red-300", "to-orange-500"],
   ["from-white", "via-yellow-300", "to-amber-500"],
   ["from-white", "via-teal-300", "to-cyan-500"],
@@ -47,21 +49,28 @@ const badgeIcons = {
   rocket: Rocket,
   bot: Bot,
   chart: BarChart3,
+  hammer: Hammer,
 } as const;
 
 type ProjectcardProps = {
   showHeading?: boolean;
   showViewAll?: boolean;
+  mainProjectSection?: boolean;
 };
 
 export function Projectcard({
   showHeading = true,
   showViewAll = true,
+  mainProjectSection = true,
 }: ProjectcardProps) {
   const getGradient = (key: string) => {
     const hash = [...key].reduce((acc, char) => acc + char.charCodeAt(0), 0);
     return gradients[hash % gradients.length].join(" ");
   };
+
+  const displayedProjects = mainProjectSection
+    ? projects.slice(0, 4)
+    : projects;
 
   return (
     <div className="font-bold w-full">
@@ -88,7 +97,7 @@ export function Projectcard({
           </>
         )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 items-start px-3 md:px-0">
-          {projects.map((project, index) => {
+          {displayedProjects.map((project, index) => {
             const bgGradient = getGradient(project.slug ?? project.name);
 
             const BadgeIcon =
@@ -127,7 +136,7 @@ export function Projectcard({
                         </div>
                       )}
 
-                      <div className="absolute -bottom-6 -right-6 w-[90%] h-[90%] z-10 transition-transform duration-200 ease-out translate-x-1 translate-y-1 group-hover:-translate-x-2 group-hover:-translate-y-2">
+                      <div className="absolute -bottom-1 -right-1 w-[90%] h-[90%] z-10 transition-transform duration-200 ease-out translate-x-1 translate-y-1 group-hover:-translate-x-2 group-hover:-translate-y-2">
                         <div className="relative w-full h-full rounded-tl-[4px] overflow-hidden shadow-2xl border-t border-l border-white/30 dark:border-white/10">
                           <Image
                             src={project.image}
@@ -142,22 +151,20 @@ export function Projectcard({
                   </div>
                 )}
 
-                {/* <Link href={`/projects/${project.slug}`} className="flex-grow"> */}
-                <div className="px-4 pt-4 flex flex-col gap-2">
-                  <h3 className="instrument-serif-bold text-[22px] md:text-[24px]">
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="transition-colors hover:text-indigo-700 dark:hover:text-indigo-400"
-                    >
-                      {project.name}
-                    </Link>
-                  </h3>
+                <Link href={`/projects/${project.slug}`} className="flex-grow">
+                  <div className="px-4 pt-4 flex flex-col gap-2">
+                    <h3 className="flex justify-start gap-5 items-center instrument-serif-bold text-[22px] md:text-[24px]">
+                      {project.name}{" "}
+                      <span className="text-neutral-500" aria-hidden="true">
+                        <MousePointerClick />
+                      </span>
+                    </h3>
 
-                  <div className="instrument-serif text-[14px] prose prose-sm dark:prose-invert max-w-none line-clamp-4">
-                    <ReactMarkdown>{project.description}</ReactMarkdown>
+                    <div className="instrument-serif text-[14px] prose prose-sm dark:prose-invert max-w-none line-clamp-4">
+                      <ReactMarkdown>{project.description}</ReactMarkdown>
+                    </div>
                   </div>
-                </div>
-                {/* </Link> */}
+                </Link>
 
                 <div className="px-4 pt-2">
                   <div className="flex flex-wrap gap-2">
