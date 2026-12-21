@@ -1,49 +1,14 @@
-"use client";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
+import ProjectsClient from "./ProjectsClient";
 
-import { BorderBeam } from "@/components/ui/border-beam";
-import ReactMarkdown from "react-markdown";
-import { Github, Globe } from "lucide-react";
-import Image from "next/image";
-import { projects } from "@/data/ProjectData";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { ShinyButton } from "@/components/ui/shiny-button";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
-import Section from "@/components/Section";
-import Divider from "@/components/Divider";
-import Router from "next/router";
-import { Projectcard } from "@/components/ProjectCard";
-import BackButton from "@/components/ui/BackButton";
+export const metadata: Metadata = buildMetadata({
+  title: "Projects",
+  description:
+    "Explore the full project archive of Probal Ghosh — full-stack web applications built with Next.js, React, Node.js, TypeScript, Prisma, PostgreSQL and more.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
-  const router = useRouter();
-  return (
-    <>
-      <Section className="mt-14" showTopBorder={false}>
-        <div className="px-3 py-1.5 flex gap-3 items-center">
-          {/* <BackButton /> */}
-
-          <div className="flex flex-col">
-            <h1 className="instrument-serif-bold text-[30px] md:text-[24px] leading-none text-neutral-900 dark:text-white">
-              All Projects
-            </h1>
-
-            <span className="instrument-serif text-[15px] leading-5 text-neutral-500 dark:text-neutral-400">
-              Full Project Archive
-            </span>
-          </div>
-        </div>
-
-        <Divider dashed />
-
-        <Projectcard showHeading={false} showViewAll={false} mainProjectSection={false}/>
-      </Section>
-    </>
-  );
+  return <ProjectsClient />;
 }

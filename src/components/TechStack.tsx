@@ -31,9 +31,9 @@ export function TechStackMarquee() {
   return (
     <div className="relative flex flex-col gap-3 w-full p-3">
       <div>
-        <p className="instrument-serif-bold text-[24px] md:text-[27px]">
+        <h2 className="instrument-serif-bold text-[24px] md:text-[27px]">
           Technologies I use.
-        </p>
+        </h2>
       </div>
 
       <Divider dashed/>

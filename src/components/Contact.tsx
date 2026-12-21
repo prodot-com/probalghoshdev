@@ -16,9 +16,9 @@ export function Contact() {
 
   return (
     <div className="w-full">
-      <p className="text-[24px] md:text-[29px] instrument-serif-bold text-neutral-900 dark:text-white px-3 py-1.5">
+      <h2 className="text-[24px] md:text-[29px] instrument-serif-bold text-neutral-900 dark:text-white px-3 py-1.5">
         Contact.
-      </p>
+      </h2>
 
       <Divider dashed />
 
@@ -40,7 +40,9 @@ export function Contact() {
           <RainbowButtonCustom />
 
           <button
+            type="button"
             onClick={handleCopy}
+            aria-label={`Copy email address ${email}`}
             className="flex items-center justify-center gap-2 rounded-[5px] border border-neutral-300 dark:border-neutral-700 px-4 py-2 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-900"
           >
             <Copy className="h-4 w-4" />

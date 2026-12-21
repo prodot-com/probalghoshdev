@@ -25,6 +25,7 @@ export default function About() {
   }, []);
   return (
     <div className="w-full p-3">
+      <h2 className="sr-only">About Probal Ghosh</h2>
       <div className="flex">
         <p className="text-[24px] md:text-[28px] caveat-font text-black dark:text-white">
           {greeting}

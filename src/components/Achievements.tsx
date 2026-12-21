@@ -2,32 +2,33 @@
 
 import { achievements } from "@/data/ProjectData";
 import { ChevronRight } from "lucide-react";
-import { useRouter } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 import Divider from "./Divider";
 
 export default function AchievementCard() {
-  const router = useRouter();
-
   return (
     <div className="w-full">
-      <p className="text-[24px] md:text-[29px] instrument-serif-bold text-neutral-900 dark:text-white px-3 py-1.5">
+      <h2 className="text-[24px] md:text-[29px] instrument-serif-bold text-neutral-900 dark:text-white px-3 py-1.5">
         Achievements.
-      </p>
+      </h2>
 
       <Divider dashed />
 
       <div>
         {achievements.map((item, index) => (
-          <div
+          <Link
             key={index}
-            onClick={() => router.push("/achievements")}
-            className="group cursor-pointer p-3 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900/40"
+            href="/achievements"
+            className="group block cursor-pointer p-3 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900/40"
           >
             <div className="flex items-start gap-4">
               
-              <img
-                src={item.favicon}
+              <Image
+                src={item.favicon || "/ieee.png"}
                 alt={item.title}
+                width={48}
+                height={48}
                 className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-neutral-300 dark:border-neutral-700 object-cover flex-shrink-0 mt-1 sm:mt-0"
               />
 
@@ -54,7 +55,7 @@ export default function AchievementCard() {
                 
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
