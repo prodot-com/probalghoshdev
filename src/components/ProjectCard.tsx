@@ -16,10 +16,8 @@ import {
   BarChart3,
   ArrowUpRight,
 } from "lucide-react";
-import { ShinyButton } from "./ui/shiny-button";
 import Image from "next/image";
 import { projects } from "@/data/ProjectData";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Divider from "./Divider";
 
@@ -60,8 +58,6 @@ export function Projectcard({
   showHeading = true,
   showViewAll = true,
 }: ProjectcardProps) {
-  const router = useRouter();
-
   const getGradient = (key: string) => {
     const hash = [...key].reduce((acc, char) => acc + char.charCodeAt(0), 0);
     return gradients[hash % gradients.length].join(" ");
@@ -77,13 +73,15 @@ export function Projectcard({
                 Projects
               </h2>
 
-              <button
-                onClick={() => router.push("/projects")}
-                className="group cursor-pointer flex items-center gap-1 instrument-serif text-[17px] md:text-[19px] text-neutral-800 transition-colors hover:text-black dark:text-neutral-300 dark:hover:text-white"
-              >
-                View all
-                <ArrowUpRight className="h-4 w-4 md:h-5 md:w-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </button>
+              {showViewAll && (
+                <Link
+                  href="/projects"
+                  className="group flex items-center gap-1 instrument-serif text-[17px] md:text-[19px] text-neutral-800 transition-colors hover:text-black dark:text-neutral-300 dark:hover:text-white"
+                >
+                  View all
+                  <ArrowUpRight className="h-4 w-4 md:h-5 md:w-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </Link>
+              )}
             </div>
 
             <Divider dashed />
@@ -133,8 +131,9 @@ export function Projectcard({
                         <div className="relative w-full h-full rounded-tl-[4px] overflow-hidden shadow-2xl border-t border-l border-white/30 dark:border-white/10">
                           <Image
                             src={project.image}
-                            alt={project.name}
+                            alt={`${project.name} project preview`}
                             fill
+                            sizes="(min-width: 768px) 400px, 100vw"
                             className="object-cover"
                           />
                         </div>
@@ -146,7 +145,12 @@ export function Projectcard({
                 {/* <Link href={`/projects/${project.slug}`} className="flex-grow"> */}
                 <div className="px-4 pt-4 flex flex-col gap-2">
                   <h3 className="instrument-serif-bold text-[22px] md:text-[24px]">
-                    {project.name}
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="transition-colors hover:text-indigo-700 dark:hover:text-indigo-400"
+                    >
+                      {project.name}
+                    </Link>
                   </h3>
 
                   <div className="instrument-serif text-[14px] prose prose-sm dark:prose-invert max-w-none line-clamp-4">

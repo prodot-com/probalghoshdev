@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { Play, Pause, Menu, X } from "lucide-react";
@@ -10,9 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ThemeTogglerButton } from "./animate-ui/components/buttons/theme-toggler";
 
 const Navbar = () => {
-  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const { isPlaying, toggle } = useAudio();
@@ -49,12 +46,6 @@ const Navbar = () => {
     };
   }, [isOpen]);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
-
   const dropdownVariants = {
     hidden: { opacity: 0, scale: 0.97, y: -8 },
     visible: { opacity: 1, scale: 1, y: 0 },
@@ -70,18 +61,20 @@ const Navbar = () => {
             backdrop-blur-md transition-all ${scrolled ? "shadow-sm" : ""}`}
         >
           <div className="flex h-full items-center justify-between px-4">
-            <h1
-              onClick={() => {
-                router.refresh();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className="font-tanker cursor-pointer text-[35px] tracking-tight text-indigo-700 hover:underline decoration-indigo-700"
+            <Link
+              href="/"
+              aria-label="Probal Ghosh — Home"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="font-tanker text-[35px] tracking-tight text-indigo-700 hover:underline decoration-indigo-700"
             >
               Probal
-            </h1>
+            </Link>
 
             <div className="flex items-center gap-1 md:gap-4">
-              <div className="hidden md:flex items-center gap-4">
+              <nav
+                aria-label="Primary"
+                className="hidden md:flex items-center gap-4"
+              >
                 <Link
                   href="/"
                   className="instrument-serif-bold text-[17px] text-neutral-600 hover:text-orange-400 dark:text-neutral-400 dark:hover:text-white transition-colors delay-100"
@@ -102,7 +95,7 @@ const Navbar = () => {
                 </Link>
 
                 <div className="h-5 w-px bg-neutral-300 dark:bg-neutral-700" />
-              </div>
+              </nav>
 
               <div className="flex justify-center gap-2">
                 {/* <AnimatedThemeToggler

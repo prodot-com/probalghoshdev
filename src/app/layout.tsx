@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
 import { Fraunces, Instrument_Serif, Kablammo, Caveat } from "next/font/google";
 // @ts-ignore
 import "./globals.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import { ThemeProvider } from "next-themes";
+import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { Toaster } from "sonner";
@@ -18,6 +20,14 @@ import { tanker, architect } from "./font";
 import { AudioProvider } from "@/components/AudioProvider";
 import {Cursor, CursorProvider } from "@/components/animate-ui/components/animate/cursor";
 import KeyboardShortcuts from "@/components/KeyboardShortcut";
+import { GithUbLink, LinkedInLink } from "@/lib/Links";
+import {
+  OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/seo";
 
 config.autoAddCss = false;
 
@@ -46,34 +56,148 @@ const fraunces = Fraunces({
 const caveat = Caveat({
   subsets: ["latin"],
   variable: "--font-caveat",
+  display: "swap",
   weight: ["400", "500", "600", "700"],
 });
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://probal-ghosh.vercel.app"),
-  title: "Probal Ghosh",
-  description:
-    "Full-stack developer crafting clean and modern web experiences.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
+  keywords: [
+    "Probal Ghosh",
+    "Full Stack Developer",
+    "React Developer",
+    "Next.js Developer",
+    "Node.js Developer",
+    "TypeScript",
+    "PostgreSQL",
+    "Portfolio",
+    "Web Developer India",
+    "West Bengal",
+    "IEEE Publication",
+    "Artificial Intelligence",
+    "Machine Learning",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    url: "https://probal-ghosh.vercel.app",
+    url: "/",
     siteName: "Probal Ghosh Portfolio",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Probal Ghosh - Portfolio",
-      },
-    ],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d1c1c" },
+  ],
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      image: `${SITE_URL}/profile.png`,
+      jobTitle: "Full Stack Developer",
+      description: SITE_DESCRIPTION,
+      email: "mailto:xprobal52@gmail.com",
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "West Bengal",
+        addressCountry: "IN",
+      },
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Government College of Engineering & Textile Technology, Serampore",
+        },
+        {
+          "@type": "HighSchool",
+          name: "Sargachi Ramakrishna Mission High School",
+        },
+      ],
+      knowsAbout: [
+        "Full Stack Development",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Tailwind CSS",
+        "Prisma",
+        "PostgreSQL",
+        "MongoDB",
+        "Artificial Intelligence",
+        "Machine Learning",
+        "IEEE Research",
+      ],
+      sameAs: [LinkedInLink, GithUbLink],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Probal Ghosh Portfolio",
+      description: SITE_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
 };
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -109,7 +233,7 @@ export default function RootLayout({
                     />
 
                     <div className="relative z-20">
-                      {children}
+                      <main>{children}</main>
                       <Section className="mt-5" showBottomBorder={false}>
                         <Footer />
                       </Section>
@@ -122,11 +246,15 @@ export default function RootLayout({
               </LenisProvider>
           </CursorProvider>
         </ThemeProvider>
-        <script
-          defer
+        <Script
           src="https://cloud.umami.is/script.js"
           data-website-id="652051f2-24d5-4acb-b79c-82930a61d307"
-        ></script>
+          strategy="afterInteractive"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </body>
     </html>
   );

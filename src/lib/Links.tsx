@@ -1,5 +1,4 @@
-export const XLink =  "https://x.com/"
 export const LinkedInLink =  "https://www.linkedin.com/in/ghoshprobal/"
 export const GithUbLink =  "https://github.com/prodot-com"
 export const ResumeLink =  "https://drive.google.com/file/d/1PVsSG98at1FJ6FshUc5U59WoaEdptJfO/view?usp=sharing"
-export const MailLink = "https://mail.google.com/mail/?view=cm&fs=1&to=xprobal52@gmail.com"
+export const MailLink = "mailto:xprobal52@gmail.com"

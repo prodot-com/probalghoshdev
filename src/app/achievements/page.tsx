@@ -3,27 +3,23 @@
 import Image from "next/image";
 import { ArrowUpRight, Award, BookOpen, FileText } from "lucide-react";
 import { achievements } from "@/data/ProjectData";
-import BackButton from "@/components/ui/BackButton";
 import Section from "@/components/Section";
-import { useRouter } from "next/navigation";
 import Divider from "@/components/Divider";
 
 export default function Achievements() {
-  const router = useRouter();
-
   return (
     <Section showTopBorder={false}>
-      <main className="px-3 pt-14 min-h-screen bg-white text-neutral-900 selection:bg-orange-300 dark:bg-neutral-900 dark:text-white dark:selection:bg-indigo-500">
+      <div className="px-3 pt-14 min-h-screen bg-white text-neutral-900 selection:bg-orange-300 dark:bg-neutral-900 dark:text-white dark:selection:bg-indigo-500">
         {/* <div className="pointer-events-none absolute left-1/2 top-0 -z-0 h-[34rem] w-full -translate-x-1/2 rounded-full bg-orange-200/30 blur-3xl dark:bg-indigo-500/10" /> */}
 
         <Section showTopBorder={false} className="my-2">
           <div className="flex flex-col pb-2">
             <h1 className="instrument-serif-bold text-[30px] md:text-[24px] leading-none text-neutral-900 dark:text-white">
-              All Projects
+              Achievements
             </h1>
 
             <span className="instrument-serif text-[15px] leading-5 text-neutral-500 dark:text-neutral-400">
-              Full Project Archive
+              IEEE Publications &amp; Research
             </span>
           </div>
         </Section>
@@ -43,9 +39,9 @@ export default function Achievements() {
                   </span>
                 </div>
 
-                <h1 className="instrument-serif-bold max-w-4xl text-4xl leading-[0.98] tracking-tight sm:text-5xl">
+                <h2 className="instrument-serif-bold max-w-4xl text-4xl leading-[0.98] tracking-tight sm:text-5xl">
                   {paper.title2}
-                </h1>
+                </h2>
 
                 <Divider dashed className="mt-2" />
 
@@ -76,12 +72,12 @@ export default function Achievements() {
 
                 <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(15rem,0.8fr)]">
                   <section aria-labelledby={`abstract-${index}`}>
-                    <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-neutral-500 uppercase dark:text-neutral-400">
+                    <h2
+                      id={`abstract-${index}`}
+                      className="mb-3 text-xs font-semibold tracking-[0.2em] text-neutral-500 uppercase dark:text-neutral-400"
+                    >
                       Abstract
-                    </p>
-                    {/* <h2 id={`abstract-${index}`} className="sr-only">
-                      Research abstract
-                    </h2> */}
+                    </h2>
                     <p className="instrument-serif text-justify max-w-3xl text-[17px] leading-relaxed text-neutral-700 md:text-2xl dark:text-neutral-300">
                       {paper.abstract}
                     </p>
@@ -163,7 +159,7 @@ export default function Achievements() {
             </article>
           ))}
         </div>
-      </main>
+      </div>
     </Section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { Eye, Fingerprint, MousePointerClick, Timer } from "lucide-react";
+import { Eye, Timer } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { TextAnimate } from "@/components/ui/text-animate";
 
@@ -77,15 +78,22 @@ export default function Profile() {
               setShowRealProfile((prev) => !prev);
             }}
           />
-          <img
+          <Image
             src="/profile2.jpg"
+            alt="Probal Ghosh portrait"
+            width={1254}
+            height={1254}
             className={`absolute inset-0 h-full w-full rounded-[4px] border- border-neutral-500 object-cover transition-opacity duration-300 ${
               showRealProfile ? "opacity-100" : "opacity-0"
             }`}
           />
 
-          <img
+          <Image
             src="/profile.png"
+            alt="Probal Ghosh — Full Stack Developer"
+            width={1254}
+            height={1254}
+            priority
             className={`absolute inset-0 h-full w-full rounded-[4px] border- border-neutral-500 object-cover transition-opacity duration-300 ${
               showRealProfile ? "opacity-0" : "opacity-100"
             }`}
@@ -115,6 +123,7 @@ export default function Profile() {
 
           <h1 className="instrument-serif-bold text-[30px] md:text-4xl leading-none text-black dark:text-white">
             Probal Ghosh
+            <span className="sr-only"> — Full Stack Developer</span>
           </h1>
 
           <TextAnimate

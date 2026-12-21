@@ -1,10 +1,40 @@
 import { Metadata } from "next";
 import type { ReactNode } from "react";
+import { achievements } from "@/data/ProjectData";
+import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Achievements | Probal Ghosh",
+export const metadata: Metadata = buildMetadata({
+  title: "Achievements",
   description:
-    "IEEE published research on multimodal sensor fusion for heart disease prediction using AI.",
+    "IEEE ICRCICN 2025 publication by Probal Ghosh: Multimodal Sensor Fusion for Heart Disease Prediction with Artificial Intelligence — 90.67% accuracy.",
+  path: "/achievements",
+});
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": achievements.map((paper) => ({
+    "@type": "ScholarlyArticle",
+    headline: paper.title2,
+    name: paper.title2,
+    abstract: paper.abstract,
+    datePublished: paper.year,
+    author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
+    publisher: { "@type": "Organization", name: "IEEE" },
+    isPartOf: { "@type": "PublicationIssue", name: paper.conference },
+    keywords: paper.tags.join(", "),
+    ...(paper.doi
+      ? {
+          identifier: {
+            "@type": "PropertyValue",
+            propertyID: "DOI",
+            value: paper.doi,
+          },
+        }
+      : {}),
+    ...(paper.doiLink ? { sameAs: [paper.doiLink] } : {}),
+    ...(paper.link ? { url: paper.link } : {}),
+    ...(paper.image ? { image: `${SITE_URL}${paper.image}` } : {}),
+  })),
 };
 
 export default function AchievementLayout({
@@ -13,7 +43,7 @@ export default function AchievementLayout({
   children: ReactNode;
 }) {
   return (
-    <main className="min-h-screen bg-[#faf9f7] text-neutral-900 selection:bg-orange-300 dark:bg-neutral-950 dark:text-white dark:selection:bg-indigo-500">
+    <div className="min-h-screen bg-[#faf9f7] text-neutral-900 selection:bg-orange-300 dark:bg-neutral-950 dark:text-white dark:selection:bg-indigo-500">
       {/* Background glow */}
       {/* <div className="pointer-events-none fixed left-1/2 top-0 -z-10 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-orange-200/30 blur-3xl dark:bg-indigo-500/10" /> */}
 
@@ -24,9 +54,12 @@ export default function AchievementLayout({
       </div>
 
       {/* Page Content */}
-      <div className="">
-        {children}
-      </div>
-    </main>
+      <div className="">{children}</div>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+    </div>
   );
 }
