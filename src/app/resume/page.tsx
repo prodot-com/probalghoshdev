@@ -61,8 +61,8 @@ export default function ResumePage() {
               <Image
                 src="/resume.png"
                 alt="Probal Ghosh — Resume preview"
-                width={1656}
-                height={2339}
+                width={1700}
+                height={2200}
                 sizes="(min-width: 820px) 820px, 100vw"
                 className="w-full h-auto"
                 priority
