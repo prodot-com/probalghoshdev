@@ -29,7 +29,7 @@ export function Footer() {
             </div> */}
 
       <div className="relative h-25 w-full">
-        <div className="absolute top-0 z-10 h-9 w-full bg-linear-to-b from-white to-transparent"/>
+        <div className="absolute top-0 z-10 h-9 w-full bg-linear-to-b from-white to-transparent dark:from-[#1d1c1c] dark:to-transparent"/>
 
         <Image
           src="/footer/footer1.jpg"
