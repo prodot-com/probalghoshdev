@@ -11,9 +11,9 @@ export function Experience() {
 
   return (
     <div className="w-full">
-      <p className="text-[24px] md:text-[29px] instrument-serif-bold text-neutral-900 dark:text-white py-1.5 px-3">
+      <h2 className="text-[24px] md:text-[29px] instrument-serif-bold text-neutral-900 dark:text-white px-3 py-1.5">
         Experience.
-      </p>
+      </h2>
 
       <Divider dashed />
 
@@ -42,7 +42,10 @@ export function Experience() {
                       <img
                         src={exp.icon}
                         alt={exp.company}
-                        className="w-8 h-8 object-contain"
+                        width={32}
+                        height={32}
+                        loading="lazy"
+                        className="w-8 h-8 object-contain text-black dark:text-white"
                       />
                     )}
                   </div>

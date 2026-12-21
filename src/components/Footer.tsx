@@ -33,8 +33,9 @@ export function Footer() {
 
         <Image
           src="/footer/footer1.jpg"
-          alt="Footer decoration"
+          alt=""
           fill
+          sizes="100vw"
           className="object-cover"
         />
       </div>

@@ -1,26 +1,24 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  ArrowUpRight,
-  CircleCheck,
-  Github,
-  Globe,
-  Layers3,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight, Github, Globe } from "lucide-react";
 
 import Divider from "@/components/Divider";
 import Section from "@/components/Section";
 import BackButton from "@/components/ui/BackButton";
 import { projects } from "@/data/ProjectData";
 import ProjectVideo from "@/components/projectVideo";
+import { buildMetadata, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export async function generateMetadata({
-  params,
-}: {
+type Props = {
   params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+};
+
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find(
     (item) => item.slug.toLowerCase() === slug.toLowerCase(),
@@ -28,30 +26,26 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project not found | Probal Ghosh",
-      description:
-        "Full-stack developer crafting clean and modern web experiences.",
+      title: "Project Not Found",
+      robots: { index: false, follow: false },
     };
   }
 
-  return {
-    title: `${project.name} | Probal Ghosh`,
+  return buildMetadata({
+    title: project.name,
     description: project.description,
-    openGraph: {
-      title: `${project.name} | Probal Ghosh`,
-      description: project.description,
-      images: project.image
-        ? [{ url: project.image, alt: `${project.name} project preview` }]
-        : undefined,
-    },
-  };
+    path: `/projects/${project.slug}`,
+    type: "article",
+    image: project.image
+      ? {
+          url: project.image,
+          alt: `${project.name} project preview`,
+        }
+      : OG_IMAGE,
+  });
 }
 
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = projects.find(
     (item) => item.slug.toLowerCase() === slug.toLowerCase(),
@@ -65,13 +59,27 @@ export default async function ProjectPage({
 
   if (!project) notFound();
 
-  const projectNumber = String(
-    projects.findIndex((item) => item.slug === project.slug) + 1,
-  ).padStart(2, "0");
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: project.name,
+    description: project.description,
+    url: `${SITE_URL}/projects/${project.slug}`,
+    ...(project.image ? { image: `${SITE_URL}${project.image}` } : {}),
+    keywords: project.tools.join(", "),
+    author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
+    ...(project.link?.gitlink ? { codeRepository: project.link.gitlink } : {}),
+    ...(project.link?.livelink ? { sameAs: [project.link.livelink] } : {}),
+  };
 
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     <Section className="mt-14" showTopBorder={false}>
-      <main className="px-3 pb-10 pt-2 md:pb-14">
+      <div className="px-3 pb-10 pt-2 md:pb-14">
         <header className="flex items-start justify-between gap-4 pb-3">
           <div className="flex items-start gap-3">
             <BackButton />
@@ -199,7 +207,8 @@ export default async function ProjectPage({
             </aside>
           </div>
         </article>
-      </main>
+      </div>
     </Section>
+    </>
   );
 }

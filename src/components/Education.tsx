@@ -33,9 +33,9 @@ const educations: EducationItem[] = [
 export function EducationCard() {
   return (
     <div className="w-full">
-      <p className="text-[24px] md:text-[29px] instrument-serif-bold text-neutral-900 dark:text-white px-3 py-1.5">
+      <h2 className="text-[24px] md:text-[29px] instrument-serif-bold text-neutral-900 dark:text-white px-3 py-1.5">
         Education.
-      </p>
+      </h2>
 
       <Divider dashed />
 
@@ -51,6 +51,9 @@ export function EducationCard() {
             <img
               src={edu.icon}
               alt={edu.name}
+              width={48}
+              height={48}
+              loading="lazy"
               className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border border-neutral-300 dark:border-neutral-700 flex-shrink-0 mt-1 sm:mt-0"
             />
 
