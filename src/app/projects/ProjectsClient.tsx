@@ -21,7 +21,11 @@ export default function ProjectsClient() {
 
       <Divider dashed />
 
-      <Projectcard showHeading={false} showViewAll={false} />
+      <Projectcard
+        showHeading={false}
+        showViewAll={false}
+        mainProjectSection={false}
+      />
     </Section>
   );
 }
