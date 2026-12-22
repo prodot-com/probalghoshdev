@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 
 /**
- * Current live origin. When https://probalghosh.dev is renewed, change this
- * single constant to "https://probalghosh.dev" (canonicals, sitemap, robots,
- * Open Graph URLs and JSON-LD all read from here).
+ * Canonical live origin. Every canonical URL, sitemap entry, robots host,
+ * Open Graph URL and JSON-LD block reads from this single constant.
  */
-export const SITE_URL = "https://probal-ghosh.vercel.app";
+export const SITE_URL = "https://probalghsoh.dev";
 
 export const SITE_NAME = "Probal Ghosh";
 export const SITE_TITLE = "Probal Ghosh — Full Stack Developer";
