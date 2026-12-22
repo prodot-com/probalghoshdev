@@ -59,9 +59,9 @@ export default async function ProjectPage({
 
   const R2_VIDEO_URL = process.env.R2_VIDEO_URL;
 
-  if (!R2_VIDEO_URL) {
-    throw new Error("R2_VIDEO_URL is not configured");
-  }
+  // if (!R2_VIDEO_URL) {
+  //   throw new Error("R2_VIDEO_URL is not configured");
+  // }
 
   if (!project) notFound();
 
