@@ -1,5 +1,19 @@
 import { NextResponse } from "next/server";
 
+function getGithubToken() {
+  const value = process.env.GITHUB_TOKEN?.trim();
+  if (!value) return undefined;
+
+  if (
+    (value.startsWith('"') && value.endsWith('"')) ||
+    (value.startsWith("'") && value.endsWith("'"))
+  ) {
+    return value.slice(1, -1).trim();
+  }
+
+  return value;
+}
+
 export async function GET() {
   const query = `
     query {
@@ -21,8 +35,9 @@ export async function GET() {
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      Authorization: `Bearer ${getGithubToken()}`,
       "Content-Type": "application/json",
+      "User-Agent": "probalghoshdev",
     },
     body: JSON.stringify({ query }),
   });

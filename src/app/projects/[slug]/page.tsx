@@ -57,7 +57,7 @@ export default async function ProjectPage({
     (item) => item.slug.toLowerCase() === slug.toLowerCase(),
   );
 
-  const R2_VIDEO_URL = process.env.R2_VIDEO_URL;
+  const R2_VIDEO_URL = process.env.R2_VIDEO_URL?.trim().replace(/^['"]|['"]$/g, "");
 
   // if (!R2_VIDEO_URL) {
   //   throw new Error("R2_VIDEO_URL is not configured");
