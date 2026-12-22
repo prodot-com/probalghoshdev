@@ -53,10 +53,10 @@ const caveat = Caveat({
   weight: ["400", "500", "600", "700"],
 });
 
-const OG_IMAGE = "https://probalghosh.dev/og-v2.png";
+const OG_IMAGE = "https://probalghsoh.dev/og-v2.png";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://probalghosh.dev"),
+  metadataBase: new URL("https://probalghsoh.dev"),
 
   title: "Probal Ghosh | Full-Stack Developer & Engineer",
 
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     title: "Probal Ghosh | Full-Stack Developer & Engineer",
     description:
       "Full-stack developer building clean, modern web experiences with Next.js, React, TypeScript, Node.js, and AI.",
-    url: "https://probalghosh.dev",
+    url: "https://probalghsoh.dev",
     siteName: "Probal Ghosh",
     locale: "en_US",
     type: "website",

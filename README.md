@@ -2,7 +2,7 @@
 
 A modern, responsive **developer portfolio website** built to showcase my skills, projects, and experience as a **Full-Stack Developer**.
 
-Live at 👉 **https://probalghosh.dev**
+Live at 👉 **https://probalghsoh.dev**
 
 ---
 

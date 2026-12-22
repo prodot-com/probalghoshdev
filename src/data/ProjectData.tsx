@@ -47,7 +47,7 @@ export const projects: Project[] = [
     image: "/oneprofile2.png",
     link: {
       gitlink: "https://github.com/prodot-com/OneProfile",
-      livelink: "https://oneprofile.probalghosh.dev",
+      livelink: "https://oneprofile.probalghsoh.dev",
     },
     status: true,
     working: true,
@@ -75,7 +75,7 @@ export const projects: Project[] = [
     image: "/paperless.png",
     link: {
       gitlink: "https://github.com/prodot-com/paperless",
-      livelink: "https://paperless.probalghosh.dev",
+      livelink: "https://paperless.probalghsoh.dev",
     },
     status: true,
     working: true,
